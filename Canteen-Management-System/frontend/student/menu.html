@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Full Menu - CMS Student</title>
+    <link rel="stylesheet" href="student.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f8f9fa;
+            display: flex;
+        }
+
+        .sidebar {
+            width: 250px;
+            background: #4a5568;
+            color: white;
+            min-height: 100vh;
+            padding: 20px 0;
+            position: fixed;
+        }
+
+        .sidebar h2 {
+            padding: 0 20px 20px;
+            border-bottom: 1px solid #5a6676;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sidebar nav a {
+            display: block;
+            padding: 12px 20px;
+            color: #e2e8f0;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .sidebar nav a:hover,
+        .sidebar nav a.active {
+            background: #5a6676;
+            border-left: 4px solid #48bb78;
+        }
+
+        .main-content {
+            margin-left: 250px;
+            padding: 30px;
+            width: calc(100% - 250px);
+        }
+
+        .header {
+            background: white;
+            padding: 20px 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #2d3748;
+            margin-bottom: 20px;
+        }
+
+        .search-filter-container {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 20px;
+            border: 2px solid #e2e8f0;
+            border-radius: 25px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: #48bb78;
+        }
+
+        .category-filters {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .category-btn {
+            padding: 10px 20px;
+            border: 2px solid #e2e8f0;
+            background: white;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            color: #4a5568;
+            transition: all 0.3s;
+        }
+
+        .category-btn:hover,
+        .category-btn.active {
+            background: #48bb78;
+            color: white;
+            border-color: #48bb78;
+        }
+
+        #menuContainer {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .menu-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, #48bb78, #38a169);
+            padding: 15px;
+            text-align: right;
+        }
+
+        .available-badge {
+            background: white;
+            color: #38a169;
+            padding: 5px 15px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        .menu-card h3 {
+            padding: 20px 20px 10px;
+            color: #2d3748;
+            font-size: 22px;
+        }
+
+        .item-description {
+            padding: 0 20px 15px;
+            color: #718096;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .card-footer {
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .price {
+            font-size: 24px;
+            font-weight: bold;
+            color: #48bb78;
+        }
+
+        .order-btn {
+            background: linear-gradient(135deg, #4299e1, #3182ce);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .order-btn:hover {
+            background: linear-gradient(135deg, #3182ce, #2c5aa0);
+            transform: scale(1.05);
+        }
+
+        #messageContainer {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            min-width: 300px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #718096;
+        }
+
+        .empty-state h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Message Container -->
+    <div id="messageContainer"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2>🎓 CMS Student</h2>
+        <nav>
+            <a href="dashboard.html">📊 Dashboard</a>
+            <a href="menu.html" class="active">🍽️ Full Menu</a>
+            <a href="orders.html">📦 My Orders</a>
+            <a href="../common/login.html" class="logout-link">🚪 Logout</a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header with Search and Filters -->
+        <div class="header">
+            <h1>🍽️ Full Menu</h1>
+            
+            <div class="search-filter-container">
+                <div class="search-box">
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        placeholder="🔍 Search for items..."
+                        autocomplete="off">
+                </div>
+                
+                <div class="category-filters">
+                    <button class="category-btn active" data-category="All" onclick="filterByCategory('All')">All</button>
+                    <button class="category-btn" data-category="Snack" onclick="filterByCategory('Snack')">Snacks</button>
+                    <button class="category-btn" data-category="Beverage" onclick="filterByCategory('Beverage')">Beverages</button>
+                    <button class="category-btn" data-category="Main Course" onclick="filterByCategory('Main Course')">Main Course</button>
+                    <button class="category-btn" data-category="Desserts" onclick="filterByCategory('Desserts')">Desserts</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Items Grid -->
+        <div id="menuContainer">
+            <p style="text-align:center; color:#999; grid-column: 1/-1;">Loading available items...</p>
+        </div>
+    </main>
+
+    <!-- JavaScript -->
+    <script src="student.js"></script>
+</body>
+</html>
